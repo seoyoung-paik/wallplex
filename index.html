@@ -39,18 +39,31 @@ function reveal(){
  // Stand-off at window, drawn in front elevation with a recessed return.
  const grad=(x,y,u,v,colors)=>{let z=g.createLinearGradient(x,y,u,v);colors.forEach((a,i)=>z.addColorStop(i/(colors.length-1),a));return z}
  function shape(fill,...pts){g.fillStyle=fill;g.beginPath();for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath();g.fill()}
+ // Keep the floor and ceiling on one continuous plane up to the original window jamb.
+ g.drawImage(room,1283,0,194,1024,1298,0,266,1024)
  g.drawImage(room,1477,0,59,1024,1564,0,59,1024)
- g.drawImage(room,1468,0,9,1024,1515,0,49,1024)
- g.drawImage(room,1429,0,48,255,1515,0,49,255)
- g.drawImage(room,1430,830,47,194,1515,830,49,194);for(let j=0;j<34;j++){g.globalAlpha=(j+1)/34;g.drawImage(room,1120,831+j,357,1,1120,831+j,444,1)}g.globalAlpha=1;g.drawImage(room,1120,865,357,159,1120,865,444,159)
- shape(grad(1515,0,1564,0,['#69574a','#ad9986','#d1bfab']),1515,274,1564,274,1564,827,1515,827)
- shape(grad(1528,0,1564,0,['#ac9783','#d7c5b4','#cdbcab']),1532,289,1564,276,1564,826,1532,813)
- shape('#8e7965',1515,274,1564,266,1564,278,1532,290,1515,290)
- shape('#51443a',1515,278,1564,269,1564,272,1515,282)
- shape('#675548',1515,287,1564,276,1564,278,1515,289)
- shape('#ad9987',1532,802,1564,815,1564,827,1532,814)
- shape(grad(1515,816,1558,828,['#796451','#c7b19d']),1515,813,1532,813,1564,827,1564,831,1515,831)
- g.fillStyle=grad(1515,0,1544,0,['#2f1a1099','#29180830','#27130200']);g.fillRect(1515,274,29,552)
+ g.drawImage(room,1283,273,187,555,1298,273,217,555)
+ // Extend the window return along the two vanishing lines of the skirting and cornice.
+ g.save();g.beginPath();g.rect(1515,269,49,596);g.clip()
+ g.fillStyle="#a99a8c";g.fillRect(1515,269,49,20)
+ g.fillStyle=grad(0,273,0,829,['#8c7b69','#b6a593','#c7b7a6','#d1c3b6','#cebfaf','#c9b9a8','#c8b6a5']);g.fillRect(1515,273,49,556)
+ shape(grad(0,273,0,292,['#a99a8c','#988878']),1515,273,1564,273,1564,276,1515,292)
+ shape('#baaa9a',1515,290,1564,274,1564,276,1515,292)
+ shape('#83725f',1515,292,1564,276,1564,277,1515,293)
+ shape('#decebe',1515,799,1564,814,1564,816,1515,801)
+ shape('#b4a18d',1515,801,1564,816,1564,827,1515,812)
+ shape('#796755',1515,812,1564,827,1564,828,1515,813)
+ g.fillStyle=grad(1515,0,1564,0,['#24150780','#24150744','#24150718','#24150707','#24150700']);g.fillRect(1515,273,49,540)
+ for(let i=0;i<4;i++){g.globalAlpha=(i+1)/5;g.fillRect(1515,269+i,49,1)}
+ g.restore()
+ g.save();g.beginPath();g.moveTo(924,830);g.lineTo(1515,828);g.lineTo(1515,812.5);g.lineTo(1564,827.5);g.lineTo(1623,847);g.lineTo(1623,1024);g.lineTo(924,1024);g.clip()
+ g.drawImage(room,910,850,626,174,924,812,699,212)
+
+ g.fillStyle=grad(0,827,0,847,['#27140573','#27140532','#27140512','#27140500']);g.fillRect(924,828,586,21)
+ let sh=g.createRadialGradient(1510,827,0,1510,827,21);sh.addColorStop(0,'#27140573');sh.addColorStop(.34,'#27140532');sh.addColorStop(.67,'#27140512');sh.addColorStop(1,'#27140500');g.fillStyle=sh;g.fillRect(1510,827,23,24)
+ g.fillStyle=grad(1515,0,1550,0,['#24150760','#24150725','#24150700']);g.fillRect(1515,812,35,15)
+ g.transform(1,.306,0,1,1515,812.6);g.fillStyle=grad(0,0,0,19,['#341e1166','#341e1125','#341e1100']);g.fillRect(0,0,110,19)
+ g.restore()
 }
 function ruler(){
  g.save();g.lineWidth=1.6;g.textAlign='center';g.textBaseline='middle'
@@ -74,7 +87,7 @@ let [x,y,w,h]=boxes[view];k=Math.min(c.width/w,c.height/h);x0=(c.width-k*w)/2-k*
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,x0,y0);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(room,0,0,709,1024,0,0,709,1024);
 g.drawImage(room,709,0,201,1024,709,0,215,1024);
 g.drawImage(room,910,0,373,1024,924,0,374,1024);
-g.drawImage(room,1283,0,187,1024,1298,0,217,1024);
+
 reveal();g.save();g.translate(1298,0);g.scale(217/187,1);g.translate(-1283,0);
 if(p){g.save();frame(1283,186);g.drawImage(inside,1283,277,186,548);
 let t=Math.abs(p),a=p<0?1283:1375,b=a+(p<0?92:-92)*t;
